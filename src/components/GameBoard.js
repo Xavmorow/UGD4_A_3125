@@ -1,0 +1,20 @@
+import React from "react";
+import Card from "./card";
+
+function GameBoard({ cards, flippedCards, matchedCards, onFlip }) {
+  return (
+    <div className="grid grid-cols-4 gap-4">
+      {cards.map((card) => (
+        <Card
+          key={card.id}
+          card={card}
+          isFlipped={flippedCards.includes(card.id)}
+          isMatched={matchedCards.includes(card.id)}
+          onFlip={onFlip}
+        />
+      ))}
+    </div>
+  );
+}
+
+export default GameBoard;
